@@ -62,28 +62,30 @@ st.set_page_config(page_title="Kitchen Watch · CCTV hygiene check", page_icon="
 CSS = """
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap');
-:root { --paper:#F4F1EA; --paper2:#ECE7DC; --ink:#1E2421; --soft:#5C635E; --rule:#D6CFC1;
-        --green:#1F4D3F; --rust:#B0432A; --ochre:#9A6A12; --moss:#3B7458; }
+:root { --paper:#0B0C0D; --paper2:#141618; --ink:#EDEBE7; --body:#C3C6C9; --soft:#878C91; --rule:#24282C; --line:#3A3F44;
+        --green:#C9CCCF; --rust:#E2654E; --ochre:#D8A23F; --moss:#6DBE8C; }
+::selection { background:#3A3F44; }
 html, body, [data-testid="stAppViewContainer"], .stApp { background: var(--paper) !important; color: var(--ink); }
 [data-testid="stHeader"], [data-testid="stToolbar"], footer, #MainMenu, [data-testid="stDecoration"],
 [data-testid="stStatusWidget"] { display:none !important; }
 .block-container { max-width: 1120px; padding-top: 2.2rem; padding-bottom: 3rem; }
 html, body, p, li, label, .stMarkdown, button, input { font-family: 'IBM Plex Sans', sans-serif; }
-p, li { font-size: 16px; line-height: 1.6; }
+p, li { font-size: 16px; line-height: 1.6; color: var(--body); }
+[data-testid="stRadioOption"] p, .rule, .verdict, b { color: var(--ink); }
 h1, h2, h3, .serif { font-family: 'Newsreader', Georgia, serif !important; color: var(--ink) !important;
         font-weight: 500 !important; letter-spacing: -0.01em; }
 .mono { font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--soft); }
 a { color: var(--green) !important; }
 
-.mast { display:flex; justify-content:space-between; align-items:baseline; border-bottom: 1px solid var(--ink);
-        padding-bottom: 10px; margin-bottom: 34px; }
+.mast { display:flex; justify-content:space-between; align-items:baseline; border-bottom: 1px solid var(--line);
+        padding-bottom: 14px; margin-bottom: 44px; }
 .mast .name { font-family:'Newsreader',serif; font-size: 22px; font-weight: 600; }
 .mast .name span { display:inline-block; width:9px; height:9px; background: var(--rust); border-radius:50%;
         margin-right:9px; position:relative; top:-2px; }
-.hero h1 { font-size: 54px !important; line-height: 1.04; margin: 0 0 18px 0; max-width: 760px; }
-.hero p.lede { font-size: 19px; color: #3A413D; max-width: 640px; }
+.hero h1 { font-size: 58px !important; line-height: 1.02; letter-spacing: -0.02em; margin: 0 0 18px 0; max-width: 760px; }
+.hero p.lede { font-size: 19px; color: var(--body); max-width: 640px; }
 .facts { display:flex; gap: 40px; margin: 26px 0 8px 0; flex-wrap: wrap; }
-.facts div { border-left: 2px solid var(--green); padding-left: 12px; }
+.facts div { border-left: 1px solid var(--line); padding-left: 16px; }
 .facts b { display:block; font-family:'Newsreader',serif; font-size: 26px; font-weight:500; }
 .facts small { color: var(--soft); font-size: 13px; }
 
@@ -97,23 +99,24 @@ a { color: var(--green) !important; }
 [data-testid="stRadioGroup"] > div:first-child { border-top: 1px solid var(--rule); }
 [data-testid="stRadioOption"] { width: 100%; padding: 12px 8px !important; margin: 0 !important; }
 [data-testid="stRadioGroup"] > div:hover { background: var(--paper2); }
-[data-testid="stRadioGroup"] > div[data-selected="true"] { background: #E6E0D2; }
+[data-testid="stRadioGroup"] > div[data-selected="true"] { background: #1D2023; }
 [data-testid="stRadioOption"] p { font-size: 15.5px !important; }
-.about { margin-top: 22px; padding: 16px 18px; background: var(--paper2); border-left: 2px solid var(--rust); }
-.about p { margin: 4px 0 0 0; font-size: 15px; color: #3A413D; }
+.about { margin-top: 22px; padding: 16px 18px; background: var(--paper2); border: 1px solid var(--rule); border-left: 2px solid var(--rust); }
+.about p { margin: 4px 0 0 0; font-size: 15px; color: var(--body); }
 .legend { margin-top: 16px; font-size: 13.5px; color: var(--soft); line-height: 1.9; }
 .legend i { display:inline-block; width:10px; height:10px; margin: 0 6px 0 0; position: relative; top: 1px; }
 .stButton > button, .stDownloadButton > button { background: var(--ink) !important; color: var(--paper) !important;
         border: 0 !important; border-radius: 3px !important; padding: 10px 22px !important; font-weight: 500 !important; }
-.stButton > button:hover { background: var(--green) !important; }
+.stButton > button:hover { background: #FFFFFF !important; }
+.stButton > button p { font-weight: 500; letter-spacing: .01em; }
 .stButton > button p { color: var(--paper) !important; }
-[data-testid="stFileUploader"] section { background: var(--paper2); border: 1px dashed #B9B09F; border-radius: 3px; }
-[data-testid="stVideo"], video, [data-testid="stImage"] img { border-radius: 2px; }
+[data-testid="stFileUploader"] section { background: var(--paper2); border: 1px dashed var(--line); border-radius: 3px; }
+[data-testid="stVideo"], video, [data-testid="stImage"] img { border-radius: 4px; border: 1px solid var(--rule); }
 .caption { font-size: 13.5px; color: var(--soft); margin-top: 6px; }
 .note { font-size: 13.5px; color: var(--soft); }
 
 /* report */
-.report { background: #FBFAF6; border: 1px solid var(--rule); padding: 26px 30px 10px 30px; margin-top: 8px; }
+.report { background: linear-gradient(#111315,#0F1113); border: 1px solid var(--line); border-radius: 4px; padding: 26px 30px 10px 30px; margin-top: 8px; }
 .report .head { display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; border-bottom: 1px dashed var(--rule); padding-bottom: 10px; }
 .verdict { font-family:'Newsreader',serif; font-size: 40px; margin: 18px 0 2px 0; }
 .verdict.bad { color: var(--rust); } .verdict.mid { color: var(--ochre); } .verdict.ok { color: var(--moss); }
@@ -122,7 +125,7 @@ a { color: var(--green) !important; }
 .row { display:grid; grid-template-columns: 110px 1fr 150px; gap: 18px; padding: 16px 0; border-top: 1px solid var(--rule); }
 .row .when { font-family:'IBM Plex Mono',monospace; font-size: 13px; color: var(--soft); padding-top: 3px; }
 .row .rule { font-weight: 600; font-size: 16px; }
-.row .why { color: #3A413D; font-size: 15px; margin-top: 2px; }
+.row .why { color: var(--body); font-size: 15px; margin-top: 2px; }
 .row .ev { color: var(--soft); font-size: 13px; margin-top: 6px; }
 .tag { font-family:'IBM Plex Mono',monospace; font-size: 12px; letter-spacing:.06em; text-transform: uppercase; font-weight:500; }
 .tag.bad { color: var(--rust); } .tag.mid { color: var(--ochre); } .tag.ok { color: var(--moss); }
@@ -132,16 +135,17 @@ a { color: var(--green) !important; }
 /* how it works */
 .steps { display:grid; grid-template-columns: repeat(3, 1fr); gap: 34px; }
 .steps h3 { font-size: 22px !important; margin: 6px 0 8px 0 !important; }
-.steps p { font-size: 15px; color: #3A413D; }
+.steps > div { border-top: 1px solid var(--line); padding-top: 14px; }
+.steps p { font-size: 15px; color: var(--body); }
 table.plain, table.plain th, table.plain td { border-left: 0 !important; border-right: 0 !important; border-top: 0; }
 table.plain { width:100%; border-collapse: collapse; border: 0 !important; font-size: 14.5px; margin-top: 6px; }
 table.plain th { text-align:left; font-family:'IBM Plex Mono',monospace; font-weight:500; font-size: 11.5px; letter-spacing:.06em;
-        text-transform: uppercase; color: var(--soft); border-bottom: 1px solid var(--ink); padding: 8px 10px 8px 0; }
-table.plain td { border-bottom: 1px solid var(--rule); padding: 10px 10px 10px 0; vertical-align: top; }
+        text-transform: uppercase; color: var(--soft); border-bottom: 1px solid var(--line); padding: 8px 10px 8px 0; }
+table.plain td { color: var(--body); border-bottom: 1px solid var(--rule); padding: 10px 10px 10px 0; vertical-align: top; }
 .limits li { margin-bottom: 6px; font-size: 15px; }
-.foot { border-top: 1px solid var(--ink); margin-top: 60px; padding-top: 14px; display:flex; justify-content:space-between;
+.foot { border-top: 1px solid var(--line); margin-top: 60px; padding-top: 14px; display:flex; justify-content:space-between;
         flex-wrap:wrap; gap: 8px; font-size: 13.5px; color: var(--soft); }
-[data-testid="stExpander"] { border: 1px solid var(--rule) !important; border-radius: 0 !important; background: transparent; }
+[data-testid="stExpander"] { border: 1px solid var(--line) !important; border-radius: 0 !important; background: transparent; }
 @media (max-width: 760px) { .hero h1 { font-size: 38px !important; } .mast .mono { display:none; } .mast .name { white-space: nowrap; } .facts { gap: 18px; } .steps { grid-template-columns: 1fr; }
         .row { grid-template-columns: 1fr; gap: 4px; } }
 </style>
@@ -303,8 +307,8 @@ with right:
     elif uploaded is not None:
         st.video(uploaded)
     else:
-        st.markdown('<div style="height:260px;border:1px dashed #B9B09F;display:flex;align-items:center;justify-content:center;'
-                    'color:#5C635E;font-size:14px">Your clip will play here</div>', unsafe_allow_html=True)
+        st.markdown('<div style="height:260px;border:1px dashed #3A3F44;display:flex;align-items:center;justify-content:center;'
+                    'color:#878C91;font-size:14px">Your clip will play here</div>', unsafe_allow_html=True)
     go = st.button("Inspect this footage", type="primary")
     st.markdown('<span class="note">Takes about a minute for a 10-second clip on the free server. '
                 'Samples that someone has already run come back straight away.</span>', unsafe_allow_html=True)
