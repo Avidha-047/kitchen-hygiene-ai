@@ -34,6 +34,7 @@ class Config:
     # ---- sampling -----------------------------------------------------------
     sample_fps: float = 5.0                      # frames analysed per second of video
     imgsz: int = 640
+    custom_imgsz: int = 0                         # input size for the fine-tuned models (0 = same as imgsz); pests are tiny in a wide CCTV view, 1280 finds them
     person_conf: float = 0.35
     object_conf: float = 0.30
     keypoint_conf: float = 0.30

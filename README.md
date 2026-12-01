@@ -74,9 +74,18 @@ Thresholds were tuned on half the scenes (precision-recall sweep, best F1) and t
 
 **What changed after the first run** (F1 0.19): people never seen arriving are now "uncertain" instead of blamed; a pest has to move to count; and the answer key was re-checked against the videos. These fixes were made once, then the system was frozen.
 
-## Web app
+## Website
 
-`app.py` is a Gradio web app: upload a kitchen clip (or pick a sample from `samples/`) and get the verdict, a findings table, evidence frames, the annotated video and the reasoning behind every decision. Run it with `python app.py`, or host it free on Hugging Face Spaces.
+`streamlit_app.py` is the public website, **Kitchen Watch**: pick a sample clip or upload one from the same camera, and get an inspection report with the verdict, each finding with its confidence and evidence, the marked-up video and the frame behind every alert.
+
+```bash
+pip install -r requirements.txt
+streamlit run streamlit_app.py
+```
+
+It deploys free on [Streamlit Community Cloud](https://share.streamlit.io) (entry file `streamlit_app.py`; `packages.txt` installs ffmpeg). The pest model runs at 1280 px on the website, because a cockroach is only a few pixels wide in a wide CCTV view, and a pest has to be seen moving in at least 6 frames. The empty-kitchen calibration for the demo camera is saved in `samples/pest_ignore.json`.
+
+`app.py` is the earlier Gradio version, used by `notebooks/Group10_Prototype.ipynb` in Colab (`pip install gradio` first).
 
 ## Run it
 

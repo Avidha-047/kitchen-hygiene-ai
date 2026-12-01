@@ -76,7 +76,7 @@ def calibrate_pests(video_paths, cfg, conf=0.15, min_votes=2, margin=0.3):
     frames = starting_frames(video_paths)
     if not models or not frames:
         return [], None
-    per_image = [_detect(models, f, cfg.pest_classes, conf, cfg.imgsz) for f in frames]
+    per_image = [_detect(models, f, cfg.pest_classes, conf, cfg.custom_imgsz or cfg.imgsz) for f in frames]
     spots = cluster_spots(per_image, min_votes=min_votes, margin=margin)
     preview = frames[0].copy()
     h, w = preview.shape[:2]

@@ -46,7 +46,8 @@ class Perceiver:
     def _objects(self, frame):
         objs = []
         for model in [self.obj_model] + self.custom:
-            res = model.predict(frame, conf=self.cfg.object_conf, imgsz=self.cfg.imgsz, verbose=False)[0]
+            size = (self.cfg.custom_imgsz or self.cfg.imgsz) if model is not self.obj_model else self.cfg.imgsz
+            res = model.predict(frame, conf=self.cfg.object_conf, imgsz=size, verbose=False)[0]
             if res.boxes is None:
                 continue
             for b, c, k in zip(res.boxes.xyxy.cpu().numpy(), res.boxes.conf.cpu().numpy(), res.boxes.cls.cpu().numpy()):
