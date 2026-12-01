@@ -142,7 +142,7 @@ table.plain td { border-bottom: 1px solid var(--rule); padding: 10px 10px 10px 0
 .foot { border-top: 1px solid var(--ink); margin-top: 60px; padding-top: 14px; display:flex; justify-content:space-between;
         flex-wrap:wrap; gap: 8px; font-size: 13.5px; color: var(--soft); }
 [data-testid="stExpander"] { border: 1px solid var(--rule) !important; border-radius: 0 !important; background: transparent; }
-@media (max-width: 760px) { .hero h1 { font-size: 38px !important; } .steps { grid-template-columns: 1fr; }
+@media (max-width: 760px) { .hero h1 { font-size: 38px !important; } .mast .mono { display:none; } .mast .name { white-space: nowrap; } .facts { gap: 18px; } .steps { grid-template-columns: 1fr; }
         .row { grid-template-columns: 1fr; gap: 4px; } }
 </style>
 """
